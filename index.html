@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>원스타 파트너스 | 보험 설계사 · 자격 취득 지원 상담</title>
-<meta name="description" content="혼자 막막한 영업은 끝났습니다. AI 보장 분석과 1:1 코칭으로 함께 성장하는 보험 파트너, 원스타 파트너스. 강북·도봉·노원·성북구. 100% 비밀보장 상담.">
+<title>AI 파트너스 | 무료 보험 적합성 진단 · 보험진단전문가 활동 안내</title>
+<meta name="description" content="내 보험료와 중복 특약, 가입할 때 알린 내용(고지의무)까지 무료로 점검하는 '무료 보험 적합성 진단'. 그리고 AI로 보험을 진단하는 '보험진단전문가' 활동 안내. 문자·전화로 1분이면 신청됩니다.">
 <meta name="theme-color" content="#070d18">
 <meta property="og:type" content="website">
-<meta property="og:title" content="원스타 파트너스 | 보험 설계사 · 자격 취득 지원">
-<meta property="og:description" content="혼자 막막한 영업은 끝났습니다. AI 보장 분석과 1:1 코칭으로 함께 성장하는 보험 파트너, 원스타 파트너스. 강북·도봉·노원·성북구.">
+<meta property="og:title" content="AI 파트너스 | 무료 보험 적합성 진단 · 보험진단전문가 활동 안내">
+<meta property="og:description" content="내 보험, 지금 나에게 맞게 들어있을까요? 보험료·중복 특약·고지의무까지 무료로 점검하고, AI로 보험을 진단하는 활동까지 안내합니다.">
 <meta property="og:locale" content="ko_KR">
 <meta name="robots" content="index,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +41,7 @@
     -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
     word-break:keep-all; overflow-x:hidden;
   }
-  h1,h2,h3,p,ul,ol,figure{margin:0}
+  h1,h2,h3,p,ul,ol,figure,pre{margin:0}
   ul,ol{padding:0; list-style:none}
   a{color:inherit; text-decoration:none}
   button,input{font:inherit; color:inherit}
@@ -60,7 +60,8 @@
   }
   .sec-sub{margin-top:12px; font-size:13px; color:var(--sub); line-height:1.8}
   .sec-head{padding-top:64px}
-  .compare,.systems,.case,.steps{padding-bottom:64px}
+  .choose,.diagnosis,.systems,.case,.steps{padding-bottom:64px}
+  .sec-head .sec-sub b{color:var(--champ-l); font-weight:500}
 
   /* ---------- HERO ---------- */
   .hero{position:relative; padding:14px; isolation:isolate}
@@ -134,47 +135,65 @@
   }
   .scroll-hint::after{content:""; width:1px; height:26px; background:linear-gradient(180deg,var(--champ),transparent); opacity:.7}
 
-  /* ---------- COMPARE ---------- */
-  .compare{background:var(--ink-2); border-top:1px solid rgba(255,255,255,.05)}
-  .cmp-table{margin-top:26px; border:1px solid var(--hair-soft); background:rgba(255,255,255,.018)}
-  .cmp-grid{
-    display:grid; grid-template-columns:66px 1fr 1fr; align-items:stretch;
+  /* ---------- CHOOSE (두 갈래 안내) ---------- */
+  .choose{background:var(--ink-2); border-top:1px solid rgba(255,255,255,.05)}
+  .track-list{margin-top:26px; display:grid; gap:12px}
+  .track{
+    position:relative; padding:24px 20px 22px;
+    border:1px solid rgba(255,255,255,.08);
+    background:linear-gradient(165deg, rgba(255,255,255,.05), rgba(255,255,255,.012));
   }
-  .cmp-head{
-    font-size:9.5px; letter-spacing:.02em; color:var(--dim); line-height:1.45;
-    border-bottom:1px solid var(--hair-soft);
+  .track-alt{
+    border-color:rgba(201,168,111,.34);
+    background:linear-gradient(165deg, rgba(201,168,111,.11), rgba(255,255,255,.012) 58%);
   }
-  .cmp-head > div{padding:11px 8px; display:flex; align-items:center}
-  .cmp-head .h-ours{
-    color:var(--champ-l); background:rgba(201,168,111,.1);
-    border-left:1px solid rgba(201,168,111,.24); font-weight:500;
+  .track-tag{
+    font-size:9.5px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--champ); font-weight:500;
   }
-  .cmp-row{border-bottom:1px solid rgba(255,255,255,.055); font-size:11.5px; line-height:1.65}
-  .cmp-row:last-child{border-bottom:0}
-  .cmp-row > div{padding:13px 8px}
-  .cmp-row .item{
-    font-size:10px; letter-spacing:.02em; color:var(--champ); opacity:.9;
-    display:flex; align-items:flex-start; padding-top:14px;
+  .track h3{
+    margin-top:10px; font-family:var(--serif); font-weight:500;
+    font-size:18px; line-height:1.5; letter-spacing:-.015em; color:#fbf8f0;
   }
-  .cmp-row .old{color:#7c8798; display:flex; gap:5px; align-items:flex-start}
-  .cmp-row .old .mk{color:#5d6879; flex:none; font-size:10px; line-height:1.9}
-  .cmp-row .ours{
-    color:#eeeade; background:rgba(201,168,111,.075);
-    border-left:1px solid rgba(201,168,111,.24);
-    display:flex; gap:5px; align-items:flex-start;
+  .track .sub{margin-top:6px; font-size:12.5px; line-height:1.7; color:var(--sub)}
+  .checks{margin-top:16px; display:grid; gap:7px}
+  .checks li{display:flex; gap:8px; font-size:12.5px; line-height:1.6; color:#dfe3ea}
+  .checks li::before{content:"✓"; flex:none; color:var(--champ); font-size:11px; line-height:1.95}
+  .track-link{
+    display:inline-flex; align-items:center; gap:6px; margin-top:18px;
+    padding-bottom:2px; border-bottom:1px solid rgba(201,168,111,.55);
+    font-size:12.5px; color:var(--champ-l);
   }
-  .cmp-row .ours .mk{color:var(--champ); flex:none; font-size:10px; line-height:1.9}
-  .cmp-row .tx{flex:1 1 auto; min-width:0}
-  .cmp-row .sm{display:block; margin-top:1px; font-style:normal; font-size:10.5px; color:#b0a48c; letter-spacing:0}
-  .cmp-row .ours b{font-weight:500; color:#fff}
-  .cmp-note{margin-top:14px; font-size:10.5px; color:var(--dim); line-height:1.7}
 
-  /* ---------- SYSTEMS ---------- */
-  .systems{
+  /* ---------- DIAGNOSIS ---------- */
+  .diagnosis{
     position:relative;
     background:
       radial-gradient(100% 40% at 100% 0%, rgba(201,168,111,.09), transparent 60%),
       linear-gradient(180deg,#0a1220,#0c1727);
+    border-top:1px solid rgba(255,255,255,.05);
+  }
+  .diag-grid{margin-top:26px; display:grid; gap:10px}
+  .diag{padding:20px 18px 19px; border:1px solid rgba(255,255,255,.075); background:rgba(255,255,255,.028)}
+  .diag .k{font-family:var(--serif); font-size:10px; letter-spacing:.2em; color:var(--champ)}
+  .diag h3{
+    margin-top:8px; font-family:var(--serif); font-weight:500;
+    font-size:15.5px; line-height:1.5; color:#f8f5ee;
+  }
+  .diag p{margin-top:6px; font-size:12.5px; line-height:1.75; color:var(--sub)}
+  .notice{
+    margin-top:16px; padding:14px 16px;
+    border:1px solid rgba(201,168,111,.24); background:rgba(201,168,111,.05);
+    font-size:11.5px; line-height:1.8; color:#c8c2b4;
+  }
+  .notice b{color:var(--champ-l); font-weight:600}
+
+  /* ---------- SYSTEMS (활동 안내) ---------- */
+  .systems{
+    position:relative;
+    background:
+      radial-gradient(100% 40% at 0% 0%, rgba(201,168,111,.08), transparent 60%),
+      linear-gradient(180deg,#0b1424,#080f1b);
     border-top:1px solid rgba(255,255,255,.05);
   }
   .sys-list{margin-top:28px; display:grid; gap:12px}
@@ -282,7 +301,7 @@
       radial-gradient(90% 50% at 50% 0%, rgba(201,168,111,.13), transparent 62%),
       linear-gradient(180deg,#0a1220,#070d18);
     border-top:1px solid rgba(255,255,255,.05);
-    padding-top:64px;
+    padding-top:64px; padding-bottom:64px;
   }
   .apply-card{
     margin-top:26px; padding:26px 20px 24px;
@@ -295,26 +314,78 @@
     letter-spacing:-.015em; margin-top:10px;
   }
   .apply-card .head p{margin-top:8px; font-size:12px; line-height:1.75; color:var(--sub)}
-  /* --- 당근 채팅 접수 안내 --- */
-  .chat-guide{
-    margin-top:24px; padding:22px 18px 20px; text-align:left;
-    border:1px solid rgba(255,255,255,.09);
+
+  .ways{margin-top:22px; display:grid; gap:12px}
+  .way{
+    padding:20px 18px 20px; border:1px solid rgba(255,255,255,.09);
     background:linear-gradient(165deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
   }
-  .cg-top{display:flex; align-items:center; gap:10px}
-  .cg-ico{
+  .way.primary{
+    border-color:rgba(201,168,111,.4);
+    background:linear-gradient(165deg, rgba(201,168,111,.1), rgba(255,255,255,.012) 60%);
+  }
+  .way-top{display:flex; align-items:center; gap:10px}
+  .way-ico{
     flex:none; width:34px; height:34px; display:flex; align-items:center; justify-content:center;
     border:1px solid rgba(201,168,111,.42); background:rgba(201,168,111,.08); color:var(--champ-l);
   }
-  .cg-ico svg{width:17px; height:17px}
-  .cg-title{font-family:var(--serif); font-size:15.5px; line-height:1.5; color:#fbf8f0; letter-spacing:-.01em}
-  .cg-title b{font-weight:600; color:var(--champ-l)}
-  .cg-desc{
-    margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.08);
-    font-size:13px; line-height:1.85; color:#cfd5e0;
+  .way-ico svg{width:17px; height:17px}
+  .way-title{font-family:var(--serif); font-size:15.5px; line-height:1.5; color:#fbf8f0; letter-spacing:-.01em}
+  .way-title b{font-weight:600; color:var(--champ-l)}
+  .way .desc{margin-top:12px; font-size:12px; line-height:1.8; color:var(--sub)}
+  .way .desc b{color:#f0ece2; font-weight:500}
+
+  .field{margin-top:14px}
+  .field > label{display:block; margin-bottom:6px; font-size:11px; letter-spacing:.04em; color:#a9b2c2}
+  .field input[type=text]{
+    width:100%; min-height:46px; padding:0 12px; border-radius:2px;
+    border:1px solid rgba(255,255,255,.15); background:rgba(0,0,0,.24);
+    font-size:13px; color:#fff;
   }
-  .cg-desc b{font-weight:600; color:#fff}
-  .cg-flow{margin-top:18px; display:grid; gap:12px}
+  .field input[type=text]::placeholder{color:#6d788a}
+  .topics{display:grid; gap:6px}
+  .topics label{
+    display:flex; align-items:center; gap:9px; padding:11px 12px; border-radius:2px;
+    border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.03);
+    font-size:12.5px; line-height:1.5; color:#e2e6ee; cursor:pointer;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .topics input{flex:none; accent-color:#c9a86f; width:15px; height:15px}
+  .topics label:has(input:checked){border-color:rgba(201,168,111,.65); background:rgba(201,168,111,.12)}
+  .preview-label{margin-top:14px; font-size:10.5px; letter-spacing:.04em; color:#8b97ab}
+  #ap-preview{
+    margin-top:6px; padding:12px 14px; border:1px dashed rgba(255,255,255,.16);
+    background:rgba(0,0,0,.26); border-radius:2px;
+    font-family:var(--sans); font-size:11.5px; line-height:1.75; color:#b9c2d1;
+    white-space:pre-wrap; word-break:break-all;
+  }
+  .btn-sms{margin-top:14px; min-height:52px; font-size:14px}
+  .fine{margin-top:10px; font-size:10.5px; line-height:1.7; color:#8b97ab}
+
+  .num-box{
+    margin-top:14px; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:12px 14px; border:1px solid rgba(201,168,111,.24); background:rgba(201,168,111,.05);
+  }
+  .num-box .num{
+    font-family:var(--serif); font-size:17px; letter-spacing:.02em; color:#f6f1e5;
+    font-variant-numeric:tabular-nums;
+  }
+  .copy-btn{
+    flex:none; min-height:34px; padding:0 12px; border-radius:2px; cursor:pointer;
+    border:1px solid rgba(201,168,111,.45); background:transparent;
+    font-size:11px; color:var(--champ-l);
+  }
+  .copy-btn:hover{background:rgba(201,168,111,.1)}
+  .act-row{margin-top:10px; display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .act{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    min-height:48px; border:1px solid rgba(201,168,111,.42); border-radius:2px;
+    font-size:12.5px; color:var(--champ-l);
+  }
+  .act:hover{background:rgba(201,168,111,.09)}
+  .act svg{width:14px; height:14px}
+
+  .cg-flow{margin-top:16px; display:grid; gap:11px}
   .cg-flow li{display:flex; align-items:flex-start; gap:10px}
   .cg-flow li span{
     flex:none; width:20px; height:20px; margin-top:1px; border-radius:50%;
@@ -324,10 +395,6 @@
   }
   .cg-flow li p{font-size:12.5px; line-height:1.7; color:var(--sub)}
   .cg-flow li p b{font-weight:500; color:#f4f1e8}
-  .cg-fine{
-    margin-top:18px; padding:12px 14px; border:1px solid rgba(201,168,111,.22);
-    background:rgba(201,168,111,.05); font-size:11px; line-height:1.7; color:#b9b2a1;
-  }
 
   /* ---------- FOOTER ---------- */
   footer{padding:38px 0 42px; background:#060a12; border-top:1px solid rgba(201,168,111,.18)}
@@ -336,6 +403,9 @@
     font-size:10.5px; line-height:1.8; color:#8b97ab;
   }
   .legal strong{color:#c3bfb4; font-weight:500}
+  .legal ul{margin-top:8px; display:grid; gap:4px}
+  .legal li{position:relative; padding-left:8px}
+  .legal li::before{content:"·"; position:absolute; left:0; color:#6f7b8e}
   .foot-brand{
     margin-top:20px; display:flex; align-items:center; justify-content:space-between; gap:10px;
     font-size:10px; letter-spacing:.04em; color:#6f7b8e;
@@ -366,14 +436,13 @@
     .hero h1 .l1{font-size:25px}
     .hero h1 .l2{font-size:17px}
     .chips li{font-size:11px; padding:10px 8px; min-height:44px; gap:5px}
-    .cmp-row{font-size:11px}
-    .cmp-grid{grid-template-columns:60px 1fr 1fr}
-    .cmp-row > div{padding:12px 6px}
     .sys{padding:20px 16px 20px}
     .report-body{padding:18px 15px 16px}
     .report-body h3{font-size:16px}
     .apply-card{padding:22px 16px 20px}
     .sec-title{font-size:21px}
+    .num-box .num{font-size:15.5px}
+    .act-row{grid-template-columns:1fr}
   }
 
   /* ---------- TABLET / DESKTOP ---------- */
@@ -387,9 +456,6 @@
     .chips li{font-size:12.5px; padding:12px 14px}
     .btn{max-width:420px; margin-left:auto; margin-right:auto}
     .sec-title{font-size:27px}
-    .cmp-grid{grid-template-columns:96px 1fr 1fr}
-    .cmp-row{font-size:12.5px}
-    .cmp-row > div{padding:15px 12px}
     .sys-list{gap:14px}
     .apply-card{padding:32px 30px 28px}
   }
@@ -399,13 +465,14 @@
     .hero-frame{padding:64px 40px 56px}
     .hero h1 .l1{font-size:44px}
     .hero h1 .l2{font-size:26px}
-    .hero .lead{font-size:15px; max-width:520px}
+    .hero .lead{font-size:15px; max-width:560px}
     .chips{grid-template-columns:repeat(4,1fr); max-width:660px; gap:10px; margin-top:30px}
     .chips li{flex-direction:column; align-items:flex-start; gap:8px; min-height:84px; padding:14px; font-size:12.5px}
     .sec-head{padding-top:84px}
-    .compare,.systems,.case,.steps{padding-bottom:84px}
+    .choose,.diagnosis,.systems,.case,.steps{padding-bottom:84px}
     .sec-title{font-size:32px}
-    .cmp-table{margin-top:34px}
+    .track-list{grid-template-columns:1fr 1fr; gap:16px; margin-top:34px}
+    .diag-grid{grid-template-columns:repeat(2,1fr); gap:14px; margin-top:34px}
     .sys-list{grid-template-columns:repeat(3,1fr); gap:16px; margin-top:34px}
     .sys{padding:28px 24px 26px}
     .sys h3{font-size:18px}
@@ -414,8 +481,8 @@
     .report-body h3{font-size:20px}
     .step-list{display:grid; grid-template-columns:repeat(2,1fr); gap:0 40px; margin-top:34px}
     .step-list li{padding-bottom:30px}
-    .apply-card{max-width:620px; margin-left:auto; margin-right:auto; padding:36px 36px 32px}
-    form{margin-top:26px}
+    .apply-card{max-width:680px; margin-left:auto; margin-right:auto; padding:36px 36px 32px}
+    .ways{gap:14px}
   }
 </style>
 </head>
@@ -424,121 +491,121 @@
 <!-- ============ HERO ============ -->
 <header class="hero">
   <div class="hero-frame">
-    <p class="eyebrow">보험 설계사 · 자격 취득 지원</p>
-    <div class="hero-badge"><i></i>원스타 파트너스 · 강북·도봉·노원·성북구</div>
+    <p class="eyebrow">무료 보험 적합성 진단 · AI 파트너스</p>
+    <div class="hero-badge"><i></i>AI 파트너스 · 강북·도봉·노원·성북</div>
     <h1>
-      <span class="l1">혼자 막막한 영업은<br>끝났습니다</span>
-      <span class="l2">AI 보장 분석과 함께<br>성장하는 보험 파트너</span>
+      <span class="l1">내 보험 점검부터<br>보험 일 시작까지</span>
+      <span class="l2">AI 파트너스가 함께합니다</span>
     </h1>
     <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
     <p class="lead">
-      자격 취득부터 첫 상담까지,<br>
-      <b>혼자 하던 영업을 함께하는 구조</b>로 바꿉니다.
+      내 보험료와 중복 특약, 가입할 때 알린 내용(고지의무)까지 <b>무료로 점검</b>하고,<br>
+      AI로 보험을 진단하는 <b>보험진단전문가 활동</b>도 함께 안내드립니다.
     </p>
     <ul class="chips">
-      <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>전문자격 무료 취득</li>
-      <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>AI 보장 점검 시스템</li>
-      <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>전일제 · 투잡 병행</li>
-      <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>100% 비밀보장 상담</li>
+      <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>무료 진단 (0원)</li>
+      <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>보험료 · 중복특약 점검</li>
+      <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>고지의무 사전 확인</li>
+      <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>보험진단전문가 활동 안내</li>
     </ul>
     <a class="btn" href="#apply">
-      100% 비밀보장 상담 안내 보기
+      무료 진단 · 활동 안내 신청
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
-    <p class="under">당근 채팅으로 1분이면 충분합니다 · 부담 없이 알아보세요</p>
+    <p class="under">문자 · 전화로 1분이면 충분합니다 · 상담은 원하실 때만</p>
     <div class="scroll-hint" aria-hidden="true">SCROLL</div>
   </div>
 </header>
 
-<!-- ============ COMPARE ============ -->
-<section class="compare">
+<!-- ============ CHOOSE ============ -->
+<section class="choose" id="choose">
   <div class="container">
     <div class="sec-head">
-      <p class="eyebrow">Compare</p>
-      <h2 class="sec-title">일반 1인GA · 독학과<br>무엇이 다른가요</h2>
-      <p class="sec-sub">혼자 시작하면 준비해야 할 것이 너무 많습니다.<br>원스타 파트너스는 그 준비를 함께 합니다.</p>
+      <p class="eyebrow">Two Ways</p>
+      <h2 class="sec-title">지금 필요한 것부터<br>확인하세요</h2>
+      <p class="sec-sub">내 보험이 궁금한 분, 보험 일을 알아보는 분.<br>두 가지 모두 <b>같은 번호</b>로 1분이면 신청됩니다.</p>
     </div>
 
-    <div class="cmp-table" role="table" aria-label="일반 1인GA·독학과 원스타 파트너스 비교">
-      <div class="cmp-grid cmp-head" role="row">
-        <div role="columnheader">구분</div>
-        <div role="columnheader">일반 1인GA · 독학</div>
-        <div role="columnheader" class="h-ours">원스타 파트너스</div>
-      </div>
-
-      <div class="cmp-grid cmp-row" role="row">
-        <div class="item" role="rowheader">자격 취득</div>
-        <div class="old" role="cell"><span class="mk" aria-hidden="true">–</span><span class="tx">혼자 교재·시험 준비</span></div>
-        <div class="ours" role="cell"><span class="mk" aria-hidden="true">✓</span><span class="tx">전문자격 무료 취득<br><b>&amp; 1:1 정착 지원</b></span></div>
-      </div>
-
-      <div class="cmp-grid cmp-row" role="row">
-        <div class="item" role="rowheader">상담 도구</div>
-        <div class="old" role="cell"><span class="mk" aria-hidden="true">–</span><span class="tx">감과 수기 설명</span></div>
-        <div class="ours" role="cell"><span class="mk" aria-hidden="true">✓</span><span class="tx">AI 기반 무료 보장 점검 리포트</span></div>
-      </div>
-
-      <div class="cmp-grid cmp-row" role="row">
-        <div class="item" role="rowheader">활동 방식</div>
-        <div class="old" role="cell"><span class="mk" aria-hidden="true">–</span><span class="tx">출퇴근·고정 스케줄 압박</span></div>
-        <div class="ours" role="cell"><span class="mk" aria-hidden="true">✓</span><span class="tx">본업 유지하며 주 1~2일·저녁 시간 활용<br><em class="sm">오프라인 · 비대면 병행</em></span></div>
-      </div>
-
-      <div class="cmp-grid cmp-row" role="row">
-        <div class="item" role="rowheader">상담 분위기</div>
-        <div class="old" role="cell"><span class="mk" aria-hidden="true">–</span><span class="tx">부담스러운 강요 영업</span></div>
-        <div class="ours" role="cell"><span class="mk" aria-hidden="true">✓</span><span class="tx">내 보험부터 점검하는 담백한 상담</span></div>
-      </div>
-    </div>
-
-    <p class="cmp-note">※ 활동 방식과 지원 내용은 개인의 상황과 상담 결과에 따라 달라질 수 있습니다.</p>
-  </div>
-</section>
-
-<!-- ============ SYSTEMS ============ -->
-<section class="systems">
-  <div class="container">
-    <div class="sec-head">
-      <p class="eyebrow">System</p>
-      <h2 class="sec-title">3대 핵심 지원 시스템</h2>
-      <p class="sec-sub">경력이 없어도 시작할 수 있도록,<br>실제로 쓰이는 세 가지를 준비했습니다.</p>
-    </div>
-
-    <div class="sys-list">
-      <article class="sys">
-        <span class="no" aria-hidden="true">01</span>
-        <p class="sys-kicker">AI REPORT</p>
-        <h3>AI 기반 무료 보장 점검</h3>
-        <p>중복·부족 담보를 한눈에 정리해 초보자도 설득력 있는 상담이 가능합니다.</p>
+    <div class="track-list">
+      <article class="track">
+        <p class="track-tag">For 내 보험</p>
+        <h3>무료 보험 적합성 진단</h3>
+        <p class="sub">내 보험, 지금 나에게 맞게 들어있을까요?</p>
+        <ul class="checks">
+          <li>매달 내는 보험료가 적정한지</li>
+          <li>중복되거나 필요 없는 특약</li>
+          <li>가입 때 알린 내용(고지의무) 확인</li>
+          <li>가족 보험까지 한 번에 점검</li>
+        </ul>
+        <a class="track-link" href="#apply">무료 진단 신청하기 →</a>
       </article>
-      <article class="sys">
-        <span class="no" aria-hidden="true">02</span>
-        <p class="sys-kicker">1:1 COACHING</p>
-        <h3>무료 자격 취득 &amp; 1:1 코칭</h3>
-        <p>경력이 없어도 자격 취득부터 첫 상담까지 밀착 지원합니다.</p>
-      </article>
-      <article class="sys">
-        <span class="no" aria-hidden="true">03</span>
-        <p class="sys-kicker">LOCAL</p>
-        <h3>유연한 근무 &amp; 강북권 밀착 활동</h3>
-        <p>강북·도봉·노원·성북구 인근에서, 오프라인과 비대면을 병행합니다.</p>
+
+      <article class="track track-alt">
+        <p class="track-tag">For 보험 일</p>
+        <h3>AI 파트너스 · 보험진단전문가</h3>
+        <p class="sub">AI로 보험을 진단하고, 내 시간에 활동합니다.</p>
+        <ul class="checks">
+          <li>AI 진단 리포트로 상담</li>
+          <li>전문자격 취득 무료 지원</li>
+          <li>비대면 · 시간 유연</li>
+          <li>본업과 병행하는 부수입</li>
+        </ul>
+        <a class="track-link" href="#partner">활동 안내 보기 →</a>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ CASE ============ -->
+<!-- ============ DIAGNOSIS ============ -->
+<section class="diagnosis" id="diagnosis">
+  <div class="container">
+    <div class="sec-head">
+      <p class="eyebrow">Free Check</p>
+      <h2 class="sec-title">무료 보험 적합성 진단<br>이렇게 봅니다</h2>
+      <p class="sec-sub">가입한 보험을 한 장으로 모아,<br>내 상황에 맞는지 차분히 확인합니다.</p>
+    </div>
+
+    <div class="diag-grid">
+      <article class="diag">
+        <p class="k">CHECK 01</p>
+        <h3>보험료가 적정한지</h3>
+        <p>지금 내고 있는 보험료가 내 보장과 비교해 어느 정도인지 정리해 드립니다.</p>
+      </article>
+      <article class="diag">
+        <p class="k">CHECK 02</p>
+        <h3>중복·불필요한 특약</h3>
+        <p>여러 건에 겹쳐 있는 특약을 한눈에 모아 보여 드리고, 정리 방향을 함께 봅니다.</p>
+      </article>
+      <article class="diag">
+        <p class="k">CHECK 03</p>
+        <h3>가입 때 알린 내용(고지의무)</h3>
+        <p>계약할 때 알린 내용이 사실과 어긋나지 않는지 확인해, 나중에 생길 수 있는 문제를 미리 살핍니다.</p>
+      </article>
+      <article class="diag">
+        <p class="k">CHECK 04</p>
+        <h3>가족 보험까지</h3>
+        <p>배우자·자녀 보험까지 함께 놓고, 집안 전체의 보장 균형을 확인합니다.</p>
+      </article>
+    </div>
+
+    <div class="notice">
+      <b>진단은 무료입니다.</b> 결과를 안내드린 뒤 상담은 원하실 때만 진행하며, 특정 상품 가입이나 해지를 권유하지 않습니다.
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE (light) ============ -->
 <section class="case">
   <div class="container">
     <div class="sec-head">
       <p class="eyebrow">Preview</p>
-      <h2 class="sec-title">실전 상담은<br>이렇게 진행됩니다</h2>
-      <p class="sec-sub">AI 보장 점검 리포트로 정리한 상담 예시를 미리 보세요.</p>
+      <h2 class="sec-title">진단은<br>이런 순서로 진행됩니다</h2>
+      <p class="sec-sub">AI로 정리한 점검 리포트를 상담에 그대로 씁니다.</p>
     </div>
 
     <figure class="report">
       <div class="report-top">
-        <span class="rep-label">AI 보장 점검 리포트</span>
+        <span class="rep-label">AI 보험 점검 리포트</span>
         <span class="rep-ex">가상 예시</span>
       </div>
       <div class="report-body">
@@ -546,16 +613,16 @@
 
         <ol class="flow">
           <li>
-            <p class="step">STEP 01 · 진단</p>
+            <p class="step">STEP 01 · 정리</p>
             <p class="desc">여러 건에 흩어져 있던 보장을 한 장으로 모아 <b>중복 3건 · 공백 2곳</b>을 확인</p>
           </li>
           <li>
-            <p class="step">STEP 02 · 정리</p>
-            <p class="desc">겹치는 특약은 <b>덜어내고</b>, 꼭 필요한 보장은 남기는 방향으로 정리</p>
+            <p class="step">STEP 02 · 확인</p>
+            <p class="desc">가입할 때 알린 내용과 지금 건강 상태가 어긋나지 않는지 <b>고지의무</b>까지 함께 점검</p>
           </li>
           <li>
-            <p class="step">STEP 03 · 보완</p>
-            <p class="desc">비어 있던 핵심 보장을 <b>채워 넣어</b> 같은 부담 안에서 균형을 맞춤</p>
+            <p class="step">STEP 03 · 안내</p>
+            <p class="desc">겹치는 특약은 <b>덜어내고</b>, 비어 있던 보장은 <b>채우는 방향</b>으로 선택지를 안내</p>
           </li>
         </ol>
 
@@ -571,41 +638,62 @@
   </div>
 </section>
 
-<!-- ============ STEPS ============ -->
-<section class="steps">
+<!-- ============ SYSTEMS (활동 안내) ============ -->
+<section class="systems" id="partner">
   <div class="container">
     <div class="sec-head">
-      <p class="eyebrow">Process</p>
-      <h2 class="sec-title">100% 비밀보장<br>4단계 절차</h2>
-      <p class="sec-sub">당근 채팅으로 문의를 남겨주세요.<br>나머지는 한 단계씩, 부담 없이 안내드립니다.</p>
+      <p class="eyebrow">AI Partner</p>
+      <h2 class="sec-title">보험진단전문가로<br>활동하는 방법</h2>
+      <p class="sec-sub">경력이 없어도 시작할 수 있도록,<br>실제로 쓰이는 세 가지를 준비했습니다.</p>
+    </div>
+
+    <div class="sys-list">
+      <article class="sys">
+        <span class="no" aria-hidden="true">01</span>
+        <p class="sys-kicker">AI REPORT</p>
+        <h3>AI 보험 진단 시스템</h3>
+        <p>고객의 보험을 한눈에 정리해 주는 리포트로 상담합니다. 처음 시작해도 설명이 쉬워집니다.</p>
+      </article>
+      <article class="sys">
+        <span class="no" aria-hidden="true">02</span>
+        <p class="sys-kicker">1:1 SUPPORT</p>
+        <h3>전문자격 무료 취득 &amp; 1:1 코칭</h3>
+        <p>보험진단전문가 자격 취득을 무료로 지원하고, 첫 상담까지 붙어서 함께합니다.</p>
+      </article>
+      <article class="sys">
+        <span class="no" aria-hidden="true">03</span>
+        <p class="sys-kicker">FLEXIBLE</p>
+        <h3>내 시간에 맞춘 활동</h3>
+        <p>본업을 유지하며 저녁·주말을 활용하는 겸업도, 전일제도 가능합니다. 비대면 상담을 병행합니다.</p>
+      </article>
     </div>
 
     <ol class="step-list">
       <li>
         <p class="no">STEP 1</p>
         <h3>간편 문의</h3>
-        <p>당근 채팅으로 이름(또는 닉네임)과 연락처만 남겨주세요. 1분이면 충분합니다.</p>
+        <p>문자나 전화로 이름과 궁금한 항목만 남겨주세요. 1분이면 충분합니다.</p>
       </li>
       <li>
         <p class="no">STEP 2</p>
         <h3>1:1 개별 안내</h3>
-        <p>담당자가 직접 연락드려 편한 시간에 맞춰 안내드립니다.</p>
+        <p>편한 시간에 맞춰 연락드리고, 활동 방식과 조건을 있는 그대로 안내드립니다.</p>
       </li>
       <li>
         <p class="no">STEP 3</p>
-        <h3>비공개 맞춤 상담</h3>
-        <p>원하는 방식으로, 오롯이 본인 상황에 맞춘 상담을 진행합니다.</p>
+        <h3>자격 취득 &amp; 교육</h3>
+        <p>보험진단전문가 자격 취득과 AI 진단 활용 교육을 무료로 함께 진행합니다.</p>
       </li>
       <li>
         <p class="no">STEP 4</p>
-        <h3>자격 취득 &amp; 합류</h3>
-        <p>자격 취득부터 첫 상담까지 1:1로 함께 시작합니다.</p>
+        <h3>활동 시작</h3>
+        <p>위촉 계약 후, 내 보험 점검 상담부터 차근차근 시작합니다.</p>
       </li>
     </ol>
 
-    <p class="steps-note">상담은 100% 비밀로 진행되며, 진행 중 원치 않으시면 언제든 중단하실 수 있습니다.</p>
+    <p class="steps-note">활동은 위촉 계약으로 진행되며, 수입은 개인의 활동에 따라 달라집니다. 상담은 100% 비밀로 진행되고, 원치 않으시면 언제든 중단하실 수 있습니다.</p>
 
-    <a class="ghost-btn" href="#apply">1:1 상담 접수 방법 보기
+    <a class="ghost-btn" href="#apply">활동 안내 신청하기
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </div>
@@ -617,27 +705,89 @@
     <div class="apply-card">
       <div class="head">
         <p class="eyebrow" style="justify-content:center">Apply</p>
-        <h2>100% 비밀보장<br>1:1 상담 안내</h2>
-        <p>지금은 당근 채팅으로 바로 접수하고 있습니다.</p>
+        <h2>1분이면 끝나는<br>신청 방법</h2>
+        <p>문자 · 전화 · 당근 채팅 중 편한 방법으로 남겨 주세요.</p>
       </div>
 
-      <div class="chat-guide">
-        <div class="cg-top">
-          <span class="cg-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5h16v11H9l-5 4v-15z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-          </span>
-          <p class="cg-title">당근 <b>‘채팅하기’</b>로 접수</p>
+      <div class="ways">
+        <!-- 1) 문자 신청 -->
+        <div class="way primary">
+          <div class="way-top">
+            <span class="way-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5h16v11H9l-5 4v-15z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </span>
+            <p class="way-title">문자로 <b>바로 신청</b>하기</p>
+          </div>
+          <p class="desc">이름과 궁금한 항목을 적으면, 문자 앱에 <b>내용이 채워진 상태</b>로 열립니다. 그대로 전송만 눌러 주세요.</p>
+
+          <div class="field">
+            <label for="ap-name">이름 (또는 닉네임)</label>
+            <input type="text" id="ap-name" name="name" placeholder="예) 김민수" autocomplete="name" inputmode="text">
+          </div>
+
+          <div class="field">
+            <label>궁금한 항목</label>
+            <div class="topics" id="ap-topic">
+              <label><input type="radio" name="topic" value="진단" data-label="무료 보험 적합성 진단" checked>무료 보험 적합성 진단</label>
+              <label><input type="radio" name="topic" value="활동" data-label="AI 파트너스 · 보험진단전문가 활동 안내">AI 파트너스 활동 안내</label>
+              <label><input type="radio" name="topic" value="둘다" data-label="무료 진단 + 활동 안내 둘 다">둘 다 궁금해요</label>
+            </div>
+          </div>
+
+          <p class="preview-label">보낼 문자 내용</p>
+          <pre id="ap-preview" aria-live="polite">[AI 파트너스] 신청합니다.
+궁금한 항목: 무료 보험 적합성 진단
+편한 시간에 연락 주세요.</pre>
+
+          <a class="btn btn-sms" id="ap-sms" href="sms:01046681525">
+            문자로 신청하기
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <p class="fine">문자 앱이 열리면 전송 버튼만 눌러 주세요. 문자 발송 비용은 통신사 요금제에 따릅니다.</p>
         </div>
-        <p class="cg-desc">
-          현재 1:1 비밀 상담은 <b>당근 비즈프로필 ‘채팅하기’</b>를 통해 바로 접수하고 있습니다.<br>
-          당근 앱에서 보고 오셨다면 <b>뒤로 돌아가 채팅으로</b> 편하게 남겨 주세요.
-        </p>
-        <ol class="cg-flow">
-          <li><span aria-hidden="true">1</span><p>당근 앱에서 <b>‘원스타 파트너스’</b> 프로필로 돌아갑니다.</p></li>
-          <li><span aria-hidden="true">2</span><p>프로필의 <b>‘채팅하기’</b> 버튼을 누릅니다.</p></li>
-          <li><span aria-hidden="true">3</span><p>이름(또는 닉네임)과 연락처를 남겨 주시면 담당자가 직접 연락드립니다.</p></li>
-        </ol>
-        <p class="cg-fine">모든 상담은 100% 비밀로 진행되며, 원치 않으시면 언제든 중단하실 수 있습니다.</p>
+
+        <!-- 2) 전화 상담 -->
+        <div class="way">
+          <div class="way-top">
+            <span class="way-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 005 5l1.5-2 4 1.5v3a2 2 0 01-2.2 2A16.5 16.5 0 014.5 5.7 2 2 0 016.5 3.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </span>
+            <p class="way-title">전화로 <b>상담</b>받기</p>
+          </div>
+          <p class="desc">바로 이야기하는 편이 좋으시면 전화 주세요. 통화가 어려우면 문자를 남겨 주시면 먼저 연락드립니다.</p>
+
+          <div class="num-box">
+            <span class="num" id="ap-num">010-4668-1525</span>
+            <button type="button" class="copy-btn" id="ap-copy">번호 복사</button>
+          </div>
+          <div class="act-row">
+            <a class="act" href="tel:01046681525">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.6 2.5h2l1 2.7-1.3 1a7.4 7.4 0 003.5 3.5l1-1.3 2.7 1v2a1.3 1.3 0 01-1.5 1.3A11 11 0 013.3 4A1.3 1.3 0 014.6 2.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              전화 걸기
+            </a>
+            <a class="act" href="sms:01046681525" id="ap-sms2">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 3.5h11v7.5H7l-4.5 3v-10.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              문자 보내기
+            </a>
+          </div>
+          <p class="fine">상담 가능 시간: 평일·주말 09:00 ~ 20:00 (통화가 안 되면 문자로 남겨 주세요)</p>
+        </div>
+
+        <!-- 3) 당근 채팅 -->
+        <div class="way">
+          <div class="way-top">
+            <span class="way-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-.9 0-1.8-.1-2.6-.3L5 19.5l1.2-3.1C4.4 15.1 3.5 13.1 3.5 10.5c0-3.9 3.8-7 8.5-7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9.5h6M9 12h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </span>
+            <p class="way-title">당근에서 <b>'AI 파트너스'</b> 채팅하기</p>
+          </div>
+          <p class="desc">당근 앱에서 보고 계시다면, 프로필로 돌아가 <b>‘채팅하기’</b>를 눌러 주세요.</p>
+          <ol class="cg-flow">
+            <li><span aria-hidden="true">1</span><p>당근 앱에서 <b>‘AI 파트너스’</b> 프로필을 엽니다.</p></li>
+            <li><span aria-hidden="true">2</span><p>프로필의 <b>‘채팅하기’</b> 버튼을 누릅니다.</p></li>
+            <li><span aria-hidden="true">3</span><p>이름과 궁금한 항목을 남겨 주시면 담당자가 직접 연락드립니다.</p></li>
+          </ol>
+        </div>
       </div>
     </div>
   </div>
@@ -646,16 +796,87 @@
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="container">
-    <p class="legal">
-      <strong>※ 위촉 계약으로 진행되며, 수입은 개인의 활동에 따라 달라집니다.</strong><br>
-      본 페이지는 보험 설계사 활동 안내를 위한 상담 신청 페이지이며, 자격 취득 및 활동 조건은 상담 시 개별 안내됩니다.<br>
-      상담 과정에서 받은 개인정보는 상담 목적 외에는 사용하지 않습니다.
-    </p>
+    <div class="legal">
+      <strong>무료 보험 적합성 진단 · 보험진단전문가 활동 안내</strong>
+      <ul>
+        <li>본 페이지는 무료 보험 적합성 진단과 보험진단전문가 활동 안내를 위한 페이지입니다.</li>
+        <li>진단은 무료이며, 결과 안내 후 상담은 원하실 때만 진행합니다. 특정 상품의 가입·해지를 권유하지 않습니다.</li>
+        <li>가입 시 알릴 의무(고지의무)를 사실대로 알리지 않으면 보험금 지급이 제한되거나 계약이 해지될 수 있습니다.</li>
+        <li>보험진단전문가 활동은 위촉 계약으로 진행되며, 수입과 활동 조건은 개인의 상황에 따라 달라집니다.</li>
+        <li>상담 과정에서 받은 개인정보는 상담 목적 외에는 사용하지 않으며, 원하시면 언제든 삭제를 요청하실 수 있습니다.</li>
+      </ul>
+    </div>
     <div class="foot-brand">
-      <span class="mark">원스타 파트너스</span>
+      <span class="mark">AI 파트너스</span>
       <span>강북 · 도봉 · 노원 · 성북구</span>
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  var TEL = '01046681525';
+  var nameInput = document.getElementById('ap-name');
+  var topicWrap = document.getElementById('ap-topic');
+  var preview   = document.getElementById('ap-preview');
+  var smsBtn    = document.getElementById('ap-sms');
+  var smsBtn2   = document.getElementById('ap-sms2');
+  var copyBtn   = document.getElementById('ap-copy');
+  var numEl     = document.getElementById('ap-num');
+
+  function checkedTopic(){
+    var el = topicWrap.querySelector('input[name="topic"]:checked');
+    return el ? el.getAttribute('data-label') : '무료 보험 적합성 진단';
+  }
+
+  function buildBody(){
+    var n = (nameInput.value || '').replace(/\s+/g,' ').trim();
+    var lines = ['[AI 파트너스] 신청합니다.'];
+    if (n) lines.push('이름: ' + n);
+    lines.push('궁금한 항목: ' + checkedTopic());
+    lines.push('편한 시간에 연락 주세요.');
+    return lines.join('\n');
+  }
+
+  function isIOS(){
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+           (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  function smsHref(){
+    var sep = isIOS() ? '&' : '?';
+    return 'sms:' + TEL + sep + 'body=' + encodeURIComponent(buildBody());
+  }
+
+  function refresh(){
+    preview.textContent = buildBody();
+    var href = smsHref();
+    smsBtn.setAttribute('href', href);
+    if (smsBtn2) smsBtn2.setAttribute('href', href);
+  }
+
+  nameInput.addEventListener('input', refresh);
+  topicWrap.addEventListener('change', refresh);
+  refresh();
+
+  if (copyBtn && numEl){
+    copyBtn.addEventListener('click', function(){
+      var text = numEl.textContent.trim();
+      var done = function(){
+        copyBtn.textContent = '복사됨';
+        setTimeout(function(){ copyBtn.textContent = '번호 복사'; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){});
+      } else {
+        var t = document.createElement('textarea');
+        t.value = text; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch(e){}
+        document.body.removeChild(t);
+      }
+    });
+  }
+})();
+</script>
 </body>
 </html>
